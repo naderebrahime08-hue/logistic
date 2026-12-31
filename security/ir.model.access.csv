@@ -1,0 +1,12 @@
+id,name,model_id:id,group_id:id,perm_read,perm_write,perm_create,perm_unlink
+access_booking_request,access_booking_request,model_booking_request,,1,1,1,1
+access_booking_request_line,access_booking_request_line,model_booking_request_line,,1,1,1,1
+access_logistic_port,access_logistic_port,model_logistic_port,,1,1,1,1
+access_container_line,access_container_line,model_container_line,,1,1,1,1
+access_logistic_shipping_line,access_logistic_shipping_line,model_logistic_shipping_line,,1,1,1,1
+access_loading_request_line,access_loading_request_line,model_loading_request_line,,1,1,1,1
+access_loading_request,access_loading_request,model_loading_request,,1,1,1,1
+access_container_checkup_line,access_container_checkup_line,model_container_checkup_line,,1,1,1,1
+access_container_checkup_line_before,access_container_checkup_line_before,model_container_checkup_line_before,,1,1,1,1
+access_shipping_costs_line,access_shipping_costs_line,model_shipping_costs_line,,1,1,1,1
+access_costs_customs_line,access_costs_customs_line,model_costs_customs_line,,1,1,1,1

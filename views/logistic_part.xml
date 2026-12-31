@@ -1,0 +1,42 @@
+<odoo>
+    <data>
+        <record id="logistic_port_view_list" model="ir.ui.view">
+            <field name="name">logistic.port.view.list</field>
+            <field name="model">logistic.port</field>
+            <field name="arch" type="xml">
+                <list>
+                    <field name="name"/>
+                    <field name="county_id"/>
+                </list>
+            </field>
+        </record>
+
+        <record id="logistic_port_view_form" model="ir.ui.view">
+            <field name="name">logistic.port.view.form</field>
+            <field name="model">logistic.port</field>
+            <field name="arch" type="xml">
+                <form >
+                    <sheet>
+                        <group>
+                            <group>
+                                <field name="name"/>
+                                <field name="county_id"/>
+                            </group>
+                        </group>
+                    </sheet>
+                </form>
+            </field>
+        </record>
+
+        <record id="logistic_port_action" model="ir.actions.act_window">
+            <field name="name">Logistic Part</field>
+            <field name="res_model">logistic.port</field>
+        </record>
+
+        <menuitem id="menu_logistic_pat_action"
+                  name="Logistic Part"
+                  parent="menu_request"
+                  action="logistic_port_action"
+                  />
+    </data>
+</odoo>

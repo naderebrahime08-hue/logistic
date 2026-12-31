@@ -1,0 +1,13 @@
+<odoo>
+    <menuitem
+      id="menu_logistic_root"
+      name="logistic"
+    />
+    <menuitem
+
+      id="menu_request"
+      name="request"
+      parent="menu_logistic_root"
+    />
+
+</odoo>

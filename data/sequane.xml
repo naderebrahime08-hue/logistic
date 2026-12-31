@@ -1,0 +1,17 @@
+<odoo>
+    <data>
+        <record id="booking_request_sequance" model="ir.sequence">
+            <field name="name">booking request seq</field>
+            <field name="code">booking_request_seq</field>
+            <field name="prefix">PR</field>
+            <field name="padding">5</field>
+        </record>
+
+        <record id="loading_request_squance" model="ir.sequence">
+            <field name="name">loading request seq</field>
+            <field name="code">loading_request_squance</field>
+            <field name="prefix">LR</field>
+            <field name="padding">5</field>
+        </record>
+    </data>
+</odoo>

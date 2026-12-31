@@ -1,0 +1,41 @@
+<odoo>
+    <data>
+        <record id="shipping_name_view_list" model="ir.ui.view">
+            <field name="name">shipping name.view.list</field>
+            <field name="model">logistic.shipping.line</field>
+            <field name="arch" type="xml">
+                <list>
+                    <field name="name"/>
+                </list>
+            </field>
+        </record>
+
+        <record id="logistic_port_view_form" model="ir.ui.view">
+            <field name="name">logistic.port.view.form</field>
+            <field name="model">logistic.shipping.line</field>
+            <field name="arch" type="xml">
+                <form >
+                    <sheet>
+                        <group>
+                            <group>
+                                <field name="name"/>
+                            </group>
+                        </group>
+                    </sheet>
+                    <chatter/>
+                </form>
+            </field>
+        </record>
+
+        <record id="shipping_name_action" model="ir.actions.act_window">
+            <field name="name">shipping name</field>
+            <field name="res_model">logistic.shipping.line</field>
+        </record>
+
+        <menuitem id="menu_shipping_name_action"
+                  name="shipping_name"
+                  parent="menu_request"
+                  action="shipping_name_action"
+                  />
+    </data>
+</odoo>

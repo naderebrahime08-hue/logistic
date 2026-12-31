@@ -1,0 +1,122 @@
+<odoo>
+    <data>
+        <record id="booking_rquest_list" model="ir.ui.view">
+            <field name="name">booking.request.list.views</field>
+            <field name="model">booking.request</field>
+            <field name="arch" type="xml">
+                <list>
+                    <field name="name"/>
+                    <field name="order_data"/>
+                    <field name="customer_id"/>
+                    <field name="payment_terms_id"/>
+                    <field name="from_port"/>
+                    <field name="to_port"/>
+                    <field name="shipment_date"/>
+                </list>
+            </field>
+        </record>
+
+        <record id="booking_rquest_form" model="ir.ui.view">
+            <field name="name">booking.request.form.views</field>
+            <field name="model">booking.request</field>
+            <field name="arch" type="xml">
+                <form>
+                    <div class="oe_button_box" name="button_box">
+                        <button name="action_loading_request_bottom"
+                                class="oe_stat_button"
+                                icon="fa-cubes" string="loading request"
+                                type="object"
+                                invisible="not loading_request_ids">
+                        </button>
+                    </div>
+                    <header>
+                        <button name="action_quotation" string="Draft" class="btn-primary " type="object"
+                                invisible="status in ('in_progress' ,'sales_order' ,'draft')"/>
+                        <button name="action_quotation_sent" string="In progress" class="btn-primary " type="object"
+                                invisible="status != 'draft' "/>
+                        <button name="action_sales_order" string="Sales Order" class="btn-primary " type="object"
+                                invisible="status != 'in_progress' "/>
+                        <field name="status" widget="statusbar"/>
+                    </header>
+                    <sheet>
+                        <group>
+                        <group>
+                                <field name="name"/>
+                                <field name="customer_id"/>
+                                <field name="from_port"/>
+                                <field name="to_port"/>
+                                <field name="shipment_date"/>
+                                <field name="country"/>
+                            </group>
+                            <group>
+                                <field name="loading_date"/>
+                                <field name="payment_terms_id"/>
+                                <field name="so_reference_id"/>
+                                <field name="transit_days"/>
+                                <field name="tag"/>
+                            </group>
+                        </group>
+                        <notebook>
+                            <page string="Order Line">
+                                <field name="lines_ids">
+                                    <list stinge="lines" editable="bottom">
+                                        <field name="product_id"/>
+                                        <field name="image"/>
+                                        <field name="net_weight"/>
+                                        <field name="gross_weight"/>
+                                        <field name="container_number"/>
+                                        <field name="b_l_number"/>
+                                        <field name="quantity"/>
+                                        <field name="unit_price"/>
+                                        <field name="amount"/>
+                                    </list>
+                                </field>
+                            </page>
+
+                            <page string="Logistic Details">
+                                <group>
+                                    <group>
+                                        <field name="incotemrs"/>
+                                        <field name="estimated_time_siling"/>
+                                        <field name="estimated_arrival_date"/>
+                                        <field name="transit_time_days"/>
+                                        <field name="free_time_days"/>
+                                    </group>
+                                    <group>
+                                        <field name="loading_port"/>
+                                        <field name="port_of_discharge"/>
+                                        <field name="F_F"/>
+                                        <field name="srvice_provider"/>
+                                        <field name="customs_broker"/>
+                                    </group>
+                                </group>
+                                <field name="container_line_ids">
+                                    <list editable="bottom">
+                                        <field name="shipping_line_name"/>
+                                        <field name="container_name"/>
+                                        <field name="b_l_number"/>
+                                        <field name="loading_date"/>
+                                        <field name="cutoff_date"/>
+                                    </list>
+                                </field>
+                            </page>
+                        </notebook>
+                    </sheet>
+                    <chatter/>
+                </form>
+            </field>
+        </record>
+
+        <record id="action_booking_request" model="ir.actions.act_window">
+            <field name="name">booking request</field>
+            <field name="res_model">booking.request</field>
+        </record>
+
+        <menuitem
+                id="menu_booking_request_action"
+                name="booking request"
+                parent="menu_request"
+                action="action_booking_request"
+        />
+    </data>
+</odoo>

@@ -1,0 +1,155 @@
+<odoo>
+    <data>
+        <record id="loading_request_view_list" model="ir.ui.view">
+            <field name="name">loading.request.view.list</field>
+            <field name="model">loading.request</field>
+            <field name="arch" type="xml">
+                <list>
+                    <field name="container_name"/>
+                    <field name="b_l_number"/>
+                    <field name="loading_date"/>
+                    <field name="cutoff_date"/>
+                    <field name="created_on"/>
+                </list>
+            </field>
+        </record>
+        <record id="loading_request_view_form" model="ir.ui.view">
+            <field name="name">loading.request.view.form</field>
+            <field name="model">loading.request</field>
+            <field name="arch" type="xml">
+                <form string="Form Title">
+                    <header>
+                        <button name="action_draft" string="draft" class="btn-primary" type="object"
+                                invisible="status in ('draft','container_arrived','quality_check','done','shipped')"/>
+                        <button name="action_container_arrived" string="container arrived" class="btn-primary"
+                                type="object"
+                                invisible="status != 'draft'"/>
+                        <button name="action_loading_in_progress" string="loading in progress" class="btn-primary"
+                                type="object"
+                                invisible="status != 'quality_check'"/>
+                        <button name="action_quality_check" string="quality check" class="btn-primary" type="object"
+                                invisible="status != 'container_arrived'"/>
+                        <button name="action_done" string="done" class="btn-primary" type="object"
+                                invisible="status != 'loading_in_progress'"/>
+                        <button name="action_arrived_to_port" string="Arrived To Port" class="btn-primary" type="object"
+                                invisible="status != 'done'"/>
+                        <button name="action_shipped" string="shipped" class="btn-primary" type="object"
+                                invisible="status != 'arrived_to_port'"/>
+                        <field name="status" widget="statusbar" statusbar_visible="draft,container_arrived,loading_in_progress,quality_check,done,shipped"/>
+                    </header>
+                    <sheet>
+                        <group>
+                            <group>
+                                <field name="name"/>
+                                <field name="container_name"/>
+                                <field name="b_l_number"/>
+                                <field name="loading_date"/>
+                                <field name="cutoff_date"/>
+                            </group>
+                            <group>
+                                <field name="created_on"/>
+                                <field name="booking_request_id"/>
+                                <field name="so_reference_id"/>
+                                <field name="picking_id"/>
+                            </group>
+                            <group string="Port Details">
+                                <field name="port_loading_id"/>
+                                <field name="port_discharge_id"/>
+                                <field name="final_destination_country_id"/>
+                                <field name="service_provider_id"/>
+                                <field name="customs_broker_id"/>
+                            </group>
+                            <group string="container / certificate">
+                                <field name="container_arrival"/>
+                                <field name="loading_start"/>
+                                <field name="container_left"/>
+                                <field name="container_shipped"/>
+                                <field name="certificate_number"/>
+                                <field name="certificate_date"/>
+                            </group>
+                        </group>
+                        <notebook>
+                            <page string="Loading Details">
+                                <field name="loading_line_ids">
+                                    <list editable="bottom">
+                                        <field name="product_id"/>
+                                        <field name="planned_qty"/>
+                                        <field name="uom_id"/>
+                                        <field name="done_qty"/>
+                                        <field name="gross_weight"/>
+                                        <field name="net_weight"/>
+                                    </list>
+                                </field>
+                            </page>
+                            <page string="container checkup">
+                                <separator string="Before Loading"/>
+                                <field name="container_line_ids">
+                                    <list editable="bottom">
+                                        <field name="name"/>
+                                        <field name="check"/>
+                                    </list>
+                                </field>
+                                <separator string="After Loading"/>
+                                <field name="container_line_before_ids">
+                                    <list>
+                                        <field name="name"/>
+                                        <field name="check"/>
+                                    </list>
+                                </field>
+                            </page>
+                            <page string="Other info">
+                                <group>
+                                    <group>
+                                        <field name="company_id"/>
+                                        <field name="arrived_at_destination"/>
+                                        <field name="telex_release"/>
+                                    </group>
+                                    <group>
+                                        <field name="driver_name"/>
+                                    </group>
+                                </group>
+                            </page>
+                            <page string="image">
+                                <separator string="IMAGE"/>
+                                <group>
+                                    <field name="add"/>
+                                </group>
+                            </page>
+                            <page string="Shipping costs/Sirver provider">
+                                <separator string="shipping currency USD"/>
+                                <field name="shipping_line_ids">
+                                    <list editable="bottom">
+                                        <field name="products_id"/>
+                                        <field name="quantity"/>
+                                        <field name="unit_price"/>
+                                        <field name="total_price"/>
+                                    </list>
+                                </field>
+                            </page>
+                            <page string="Costs Customer broker">
+                                <separator string="broker currency"/>
+                                <field name="costs_customs_ids">
+                                    <list editable="bottom">
+                                            <field name="products_id"/>
+                                            <field name="quantity"/>
+                                            <field name="unit_price"/>
+                                            <field name="total_price"/>
+                                    </list>
+                                </field>
+                            </page>
+                        </notebook>
+                    </sheet>
+                    <chatter/>
+                </form>
+            </field>
+        </record>
+        <record id="loading_request_action" model="ir.actions.act_window">
+            <field name="name">Loading Request</field>
+            <field name="res_model">loading.request</field>
+        </record>
+        <menuitem id="menu_loading_request_action"
+                  name="Loading Request"
+                  parent="menu_request"
+                  action="loading_request_action"/>
+    </data>
+</odoo>
