@@ -1,4 +1,5 @@
 from odoo import models,fields,api
+from odoo.exceptions import UserError
 from odoo.cli.scaffold import env
 
 
@@ -47,7 +48,52 @@ class LoadingRequest(models.Model):
     add=fields.Binary(string='Add')
     shipping_line_ids=fields.One2many('shipping.costs.line' ,'loading_request2_id')
     costs_customs_ids=fields.One2many('costs.customs.line','loading_requests_id')
+    vendor_bill_id=fields.Many2one('account.move', string='Vendor Bill', readonly=True, copy=False)
 
+
+    def action_create_vendor_bill(self):
+        self.ensure_one()
+        if self.vendor_bill_id:
+            raise UserError('A vendor bill is already created for this loading request.')
+        if not self.service_provider_id:
+            raise UserError('Set the Service Provider before creating the vendor bill.')
+        lines = []
+        for cost in self.shipping_line_ids:
+            product = cost.products_id.product_variant_id
+            if not product:
+                continue
+            lines.append((0, 0, {
+                'product_id': product.id,
+                'name': product.display_name,
+                'quantity': cost.quantity,
+                'price_unit': cost.unit_price,
+                'tax_ids': [(6, 0, product.supplier_taxes_id.ids)],
+            }))
+        bill = self.env['account.move'].create({
+            'move_type': 'in_invoice',
+            'partner_id': self.service_provider_id.id,
+            'invoice_date': fields.Date.context_today(self),
+            'origin': self.name,
+            'invoice_line_ids': lines,
+        })
+        self.vendor_bill_id = bill
+        return {
+            'type': 'ir.actions.act_window',
+            'res_model': 'account.move',
+            'res_id': bill.id,
+            'view_mode': 'form',
+            'target': 'current',
+        }
+
+    def action_view_vendor_bill(self):
+        self.ensure_one()
+        return {
+            'type': 'ir.actions.act_window',
+            'res_model': 'account.move',
+            'res_id': self.vendor_bill_id.id,
+            'view_mode': 'form',
+            'target': 'current',
+        }
 
     def action_draft(self):
         for rec in self:
@@ -87,7 +133,6 @@ class LoadingRequest(models.Model):
 
     def action_view_ivoice(self):
         action=self.env['ir.actions.actions']._for_xml_id('')
-
 
 
 
