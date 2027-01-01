@@ -40,7 +40,7 @@ class LoadingRequest(models.Model):
     container_line_ids=fields.One2many('container.checkup.line' ,'container_line_id')
     container_line_before_ids=fields.One2many('container.checkup.line.before' ,'container_line_before_id')
 
-    company_id=fields.Many2one('res.partner')
+    company_id=fields.Many2one('res.company')
     arrived_at_destination=fields.Boolean()
     telex_release=fields.Char()
     driver_name=fields.Char()
@@ -85,10 +85,9 @@ class LoadingRequest(models.Model):
             rec.name=self.env['ir.sequence'].next_by_code('loading_request_squance')
         return rec
 
-    # def action_vendor_bills(self):
-    #     action=self.env['ir.actions.actions']._for_xml_id('')
-    #     view_id=self.env.ref('')
-    #     action['res_id']=self.
+    def action_view_ivoice(self):
+        action=self.env['ir.actions.actions']._for_xml_id('')
+
 
 
 

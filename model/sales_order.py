@@ -38,8 +38,8 @@ class SalesOrder(models.Model):
         return data
 
     def botton_action_booking_request(self):
-        action=self.env['ir.actions.actions']._for_xml_id('logistic.action_booking_request')
-        view_id=self.env.ref('logistic.booking_rquest_form').id
+        action=self.env['ir.actions.actions']._for_xml_id('logistic_old.action_booking_request')
+        view_id=self.env.ref('logistic_old.booking_rquest_form').id
         action['res_id']=self.booking_request_ids[0].id
         action['views']=[[view_id,'form']]
         return action

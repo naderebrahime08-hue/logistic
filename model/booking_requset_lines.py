@@ -1,4 +1,3 @@
-import required
 
 from odoo import models,fields,api
 
@@ -6,7 +5,7 @@ class BookingRequestLine(models.Model):
    _name = "booking.request.line"
    _description = 'Booking Request line'
 
-   product_id=fields.Many2one('product.template' ,required=1)
+   product_id=fields.Many2one('product.product' ,required=1)
    image=fields.Binary()
    quantity=fields.Float()
    unit_price=fields.Float()

@@ -6,7 +6,7 @@
             <field name="arch" type="xml">
                 <list>
                     <field name="name"/>
-                    <field name="order_data"/>
+                    <field name="order_date"/>
                     <field name="customer_id"/>
                     <field name="payment_terms_id"/>
                     <field name="from_port"/>
@@ -21,14 +21,6 @@
             <field name="model">booking.request</field>
             <field name="arch" type="xml">
                 <form>
-                    <div class="oe_button_box" name="button_box">
-                        <button name="action_loading_request_bottom"
-                                class="oe_stat_button"
-                                icon="fa-cubes" string="loading request"
-                                type="object"
-                                invisible="not loading_request_ids">
-                        </button>
-                    </div>
                     <header>
                         <button name="action_quotation" string="Draft" class="btn-primary " type="object"
                                 invisible="status in ('in_progress' ,'sales_order' ,'draft')"/>
@@ -39,8 +31,17 @@
                         <field name="status" widget="statusbar"/>
                     </header>
                     <sheet>
+                        <div class="oe_button_box" name="button_box">
+
+                            <button name="action_loading_request_bottom"
+                                    class="oe_stat_button"
+                                    icon="fa-cubes" string="loading request"
+                                    type="object"
+                                    invisible="not loading_request_ids">
+                            </button>
+                        </div>
                         <group>
-                        <group>
+                            <group>
                                 <field name="name"/>
                                 <field name="customer_id"/>
                                 <field name="from_port"/>
@@ -49,11 +50,15 @@
                                 <field name="country"/>
                             </group>
                             <group>
-                                <field name="loading_date"/>
+                            <field name="loading_date"/>
                                 <field name="payment_terms_id"/>
                                 <field name="so_reference_id"/>
                                 <field name="transit_days"/>
-                                <field name="tag"/>
+                                <field name="tag" widget="many2many_tags"/>
+                            </group>
+                            <group>
+                                <field name="company_id"/>
+                                <field name="currency_id"/>
                             </group>
                         </group>
                         <notebook>
@@ -71,6 +76,9 @@
                                         <field name="amount"/>
                                     </list>
                                 </field>
+                                 <group class="oe_subtotal_footer" name="total_lines">
+                                    <field name="amount"/>
+                                </group>
                             </page>
 
                             <page string="Logistic Details">
