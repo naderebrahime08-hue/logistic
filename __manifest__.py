@@ -7,6 +7,7 @@
     'depends': [
         'base',
         'sale_management',
+        'account',
         'stock',
     ],
     'data': [
