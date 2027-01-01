@@ -27,6 +27,7 @@ class BookingRequest(models.Model):
 
     lines_ids = fields.One2many('booking.request.line', 'booking_request_id' ,string='Order Lines')
     so_reference_id = fields.Many2one('sale.order', readonly=True)
+    vendor_bill_id = fields.Many2one('account.move', string='Vendor Bill', readonly=True, copy=False)
     sale_order_name = fields.Many2one('sale.order')
     from_port = fields.Many2one('logistic.port' , string='From Port')
     to_port = fields.Many2one('logistic.port' , string='To Port')
@@ -96,6 +97,51 @@ class BookingRequest(models.Model):
 
           })
 
+
+    def action_create_vendor_bill(self):
+        self.ensure_one()
+        if self.vendor_bill_id:
+            raise UserError('A vendor bill is already created for this booking request.')
+        if not self.srvice_provider:
+            raise UserError('Set the Service Provider before creating the vendor bill.')
+        lines = []
+        for loading in self.loading_request_ids:
+            for cost in loading.shipping_line_ids:
+                product = cost.products_id.product_variant_id
+                if not product:
+                    continue
+                lines.append((0, 0, {
+                    'product_id': product.id,
+                    'name': product.display_name,
+                    'quantity': cost.quantity,
+                    'price_unit': cost.unit_price,
+                    'tax_ids': [(6, 0, product.supplier_taxes_id.ids)],
+                }))
+        bill = self.env['account.move'].create({
+            'move_type': 'in_invoice',
+            'partner_id': self.srvice_provider.id,
+            'invoice_date': fields.Date.context_today(self),
+            'origin': self.name,
+            'invoice_line_ids': lines,
+        })
+        self.vendor_bill_id = bill
+        return {
+            'type': 'ir.actions.act_window',
+            'res_model': 'account.move',
+            'res_id': bill.id,
+            'view_mode': 'form',
+            'target': 'current',
+        }
+
+    def action_view_vendor_bill(self):
+        self.ensure_one()
+        return {
+            'type': 'ir.actions.act_window',
+            'res_model': 'account.move',
+            'res_id': self.vendor_bill_id.id,
+            'view_mode': 'form',
+            'target': 'current',
+        }
 
     @api.constrains('shipment_date', 'order_date')
     def check_shipment_date(self):
