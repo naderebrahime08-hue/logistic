@@ -28,11 +28,19 @@
                                 invisible="status != 'draft' "/>
                         <button name="action_sales_order" string="Sales Order" class="btn-primary " type="object"
                                 invisible="status != 'in_progress' "/>
+                        <button name="action_create_vendor_bill" string="Vendor Bill" class="btn-primary" type="object"
+                                invisible="vendor_bill_id"/>
                         <field name="status" widget="statusbar"/>
                     </header>
                     <sheet>
                         <div class="oe_button_box" name="button_box">
 
+                            <button name="action_view_vendor_bill"
+                                    class="oe_stat_button"
+                                    icon="fa-pencil-square-o" string="Vendor Bill"
+                                    type="object"
+                                    invisible="not vendor_bill_id">
+                            </button>
                             <button name="action_loading_request_bottom"
                                     class="oe_stat_button"
                                     icon="fa-cubes" string="loading request"
