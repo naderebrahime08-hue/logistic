@@ -35,9 +35,18 @@
                                 invisible="status != 'done'"/>
                         <button name="action_shipped" string="shipped" class="btn-primary" type="object"
                                 invisible="status != 'arrived_to_port'"/>
+                        <button name="action_create_vendor_bill" string="Vendor Bill" class="btn-primary"
+                                type="object"
+                                invisible="vendor_bill_id"/>
                         <field name="status" widget="statusbar" statusbar_visible="draft,container_arrived,loading_in_progress,quality_check,done,shipped"/>
                     </header>
                     <sheet>
+                        <div class="oe_button_box" name="button_box">
+                            <button name="action_view_vendor_bill" class="oe_stat_button"
+                                    icon="fa-pencil-square-o" string="Vendor Bill"
+                                    type="object"
+                                    invisible="not vendor_bill_id"/>
+                        </div>
                         <group>
                             <group>
                                 <field name="name"/>
